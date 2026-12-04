@@ -31,6 +31,13 @@ $youtube_id = ParseId::fromUrl('https://youtu.be/yCjTG0rOIXQ');
 echo $youtube_id; // 'yCjTG0rOIXQ'
 ```
 
+Parse live stream, Shorts, and privacy-enhanced (youtube-nocookie.com) embed URL's
+
+```php
+$youtube_id = ParseId::fromUrl('https://www.youtube.com/live/yCjTG0rOIXQ?si=abc123');
+echo $youtube_id; // 'yCjTG0rOIXQ'
+```
+
 Null strings or non-YouTube URL's return an empty string
 
 ```php
@@ -47,10 +54,12 @@ $pattern = '#^(?:https?://|//)?' # Optional URL scheme. Either http, or https, o
          . '(?:www\.|m\.)?'      #  Optional www or m subdomain.
          . '(?:'                 #  Group host alternatives:
          .   'youtu\.be/'        #    Either youtu.be,
-         .   '|youtube\.com/'    #    or youtube.com
+         .   '|youtube(?:-nocookie)?\.com/' # or youtube.com, or youtube-nocookie.com (privacy-enhanced embeds)
          .     '(?:'             #    Group path alternatives:
          .       'embed/'        #      Either /embed/,
          .       '|v/'           #      or /v/,
+         .       '|live/'        #      or /live/ (live stream share links),
+         .       '|shorts/'      #      or /shorts/,
          .       '|watch\?v='    #      or /watch?v=,
          .       '|watch\?.+&v=' #      or /watch?other_param&v=
          .     ')'               #    End path alternatives.

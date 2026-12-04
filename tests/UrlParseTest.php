@@ -20,6 +20,25 @@ class UrlParseTest extends TestCase
     }
 
     /** @test */
+    public function it_does_not_parse_youtube_urls_without_a_video_id()
+    {
+        $urls = [
+            'https://www.youtube.com/live/',
+            'https://www.youtube.com/shorts/',
+            'https://www.youtube.com/@waynestate/live',
+            'https://www.youtube.com/live/tooshort',
+            'https://www.youtube.com/live/yCjTG0rOIXQextra',
+            'https://www.youtube-nocookie.com/',
+            'https://www.youtube-nocookie.com/watch',
+            'https://notyoutube-nocookie.com/embed/yCjTG0rOIXQ',
+        ];
+
+        foreach ($urls as $url) {
+            $this->assertEquals('', ParseId::fromUrl($url), $url);
+        }
+    }
+
+    /** @test */
     public function it_can_parse_valid_youtube_urls()
     {
         $video_ids = [
@@ -109,6 +128,23 @@ class UrlParseTest extends TestCase
             'https://www.youtube.com/watch?v=%s&other_params',
             'https://www.youtube.com/watch?other_params&v=%s',
             'https://www.youtube.com/watch?other_params&v=%s&more_params',
+            // Mobile subdomain (Domain: m.youtube.com, Path: /watch)
+            'https://m.youtube.com/watch?v=%s',
+            // Live stream share links (Domain: youtube.com, Path: /live)
+            'youtube.com/live/%s',
+            'www.youtube.com/live/%s',
+            'https://youtube.com/live/%s',
+            'https://www.youtube.com/live/%s',
+            'https://www.youtube.com/live/%s?si=share_tracking',
+            'https://m.youtube.com/live/%s',
+            // Shorts (Domain: youtube.com, Path: /shorts)
+            'youtube.com/shorts/%s',
+            'https://www.youtube.com/shorts/%s',
+            'https://www.youtube.com/shorts/%s?feature=share',
+            // Privacy-enhanced embeds (Domain: youtube-nocookie.com, Path: /embed)
+            'youtube-nocookie.com/embed/%s',
+            'https://www.youtube-nocookie.com/embed/%s',
+            'https://www.youtube-nocookie.com/embed/%s?rel=0',
         ];
 
         foreach ($video_ids as $id) {

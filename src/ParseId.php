@@ -17,10 +17,12 @@ class ParseId
                  . '(?:www\.|m\.)?'      #  Optional www or m subdomain.
                  . '(?:'                 #  Group host alternatives:
                  .   'youtu\.be/'        #    Either youtu.be,
-                 .   '|youtube\.com/'    #    or youtube.com
+                 .   '|youtube(?:-nocookie)?\.com/' # or youtube.com, or youtube-nocookie.com (privacy-enhanced embeds)
                  .     '(?:'             #    Group path alternatives:
                  .       'embed/'        #      Either /embed/,
                  .       '|v/'           #      or /v/,
+                 .       '|live/'        #      or /live/ (live stream share links),
+                 .       '|shorts/'      #      or /shorts/,
                  .       '|watch\?v='    #      or /watch?v=,
                  .       '|watch\?.+&v=' #      or /watch?other_param&v=
                  .     ')'               #    End path alternatives.
